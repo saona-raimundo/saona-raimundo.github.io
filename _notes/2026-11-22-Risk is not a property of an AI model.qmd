@@ -9,42 +9,46 @@ format:
     minimal: true
 ---
 
-This is a call to everyone working on AI safety frameworks: testing AI models only one at a time is dangerous.
+This is a call to everyone working on AI safety frameworks:
+testing AI models only one at a time is dangerous, we should test AI models as part of an ecosystem.
 
 The companies building the most capable AI models publish safety frameworks.
 These documents say when a model is too dangerous to release without extra protection.
 All of them ask the same question: is *this model* dangerous?
-I think it is the wrong question, and here is why.
+I think this is the wrong question. Here is why and a proposal.
 
 ## Safe alone, unsafe together
 
-Jones, Dragan and Steinhardt showed at ICML 2025 that ["adversaries can misuse combinations of models even when each individual model is safe"](https://proceedings.mlr.press/v267/jones25a.html).
-The trick is simple.
-Split a harmful task into pieces.
-Give the hard but harmless pieces to a strong model, which is happy to help.
-Give the easy but harmful pieces to a weak model that never refuses.
+Jones, Dragan and Steinhardt (ICML 2025) showed that ["adversaries can misuse combinations of models even when each individual model is safe"](https://proceedings.mlr.press/v267/jones25a.html).
+The trick is simple:
+
+- Split a harmful task into pieces.
+- Give the hard but harmless pieces to a strong model, which is happy to help.
+- Give the easy but harmful pieces to a weak model that never refuses.
+
 In one of their experiments, a strong model and a weak open one produced vulnerable code 43% of the time.
 Neither model alone went above 3%.
 Nobody had to jailbreak anything.
 
-So each model passes its test, and the pair fails.
+So, each model passes safety test, but both together are dangerous.
 
 ## What the frameworks do
 
-I have read Google's [Frontier Safety Framework](https://deepmind.google/frontier-safety/) closely, including its latest revision of April 2026 (version 3.1).
-It defines capability thresholds, and it says that a model below every threshold poses an acceptable risk, because it lacks the capabilities to contribute substantially to severe harm (Section 1.3.5).
-The model is tested with its own scaffolding and, for misuse, compared with a world without generative AI.
-In other words, the model is tested as if it were the only one out there.
+Let's focus on Google's [Frontier Safety Framework](https://deepmind.google/frontier-safety/), latest revision of April 2026 (version 3.1).
+It defines capability thresholds, and it says that **a model below every threshold poses an acceptable risk, because it lacks the capabilities to contribute substantially to severe harm** (Section 1.3.5).
+The model is tested (with its own scaffolding) compared with a world without generative AI.
+In other words, **the model is tested as if it were the only one out there**.
 
-Other models do appear in the framework, but only after a threshold is reached, and only in examples where they lower the risk: if a similar model is already public, releasing a new model adds little.
-The opposite case, where another model makes the new model more dangerous, is not there.
-And the framework names what reopens the verdict on a released model: a new version trained by Google.
-A new model released by somebody else is not on that list.
+Other models are mentioned in the framework, but only after a threshold is reached, and only in examples where they lower the risk.
+For example, if a similar model is already public, releasing a new model adds little.
+**The opposite case, where another model makes the new model more dangerous, is not there.**
+The framework names what reopens the verdict on a released model: a new version trained by Google.
+A new model released by somebody, which changes the ecosystem, triggers no action by Google.
 
 Google is not alone.
 As far as I can tell, the frameworks of [OpenAI](https://openai.com/index/updating-our-preparedness-framework/) and [Anthropic](https://www.anthropic.com/responsible-scaling-policy) also assess one model at a time, and none of the three mentions an attacker who combines models.
 
-Curiously, the European [Code of Practice](https://code-of-practice.ai/?section=safety-security) already lists "interactions with other AI models and/or AI systems" among the possible sources of systemic risk.
+Curiously, the European [Code of Practice](https://code-of-practice.ai/?section=safety-security) already lists **"interactions with other AI models and/or AI systems" among the possible sources of systemic risk**.
 The rule book has seen the problem.
 The frameworks have not.
 
@@ -54,12 +58,13 @@ I do not think these companies are careless.
 They are in a race.
 Caution is costly for whoever shows it first, and no company can make AI safe on its own.
 The frameworks say so explicitly themselves.
-Google writes that its security recommendations only work if the whole field applies them.
-OpenAI keeps the option of lowering its requirements if a competitor releases a risky system without comparable safeguards.
-Anthropic rewrote its policy in 2026, explaining that safeguards at higher levels ["might prove outright impossible to implement without collective action"](https://www.anthropic.com/news/responsible-scaling-policy-v3).
+
+- Google writes that its security recommendations only work if the whole field applies them.
+- OpenAI keeps the option of lowering its requirements if a competitor releases a risky system without comparable safeguards.
+- Anthropic rewrote its policy in 2026, explaining that safeguards at higher levels ["might prove outright impossible to implement without collective action"](https://www.anthropic.com/news/responsible-scaling-policy-v3).
 
 When everybody measures only what their own model adds to what is already out there, everybody's share looks small.
-The total does not.
+The total is not.
 
 ## A concrete proposal: three checks before release
 
@@ -68,22 +73,24 @@ Which other models should it be tested with?
 
 1. **Anthropic's own models.**
    This is the least they should consider.
-2. **The open-weight ecosystem.**
-   These models are the most likely to complement the new one in dangerous capabilities: anyone can run them without safeguards, like the weak model in the experiment above.
-3. **The other frontier models.**
+   If they do so, they are at least developing a methodology to test various models together.
+2. **Open-weight ecosystem.**
+   These models are the most likely to complement the new one in dangerous capabilities: anyone can run them without safeguards.
+3. **Other frontier models.**
    These have the greatest capabilities.
+   Proper checks may require cooperation, which is a good thing.
 
-A check passes when the new model, combined with any of those models, stays below the thresholds that the framework already uses for a single model.
+A check passes when the new model, combined with other models, stays below the thresholds that the framework uses.
 The hope is that all three checks pass before the release.
 
-Check 1 is easy to pass: the company controls both models, so it can adapt them.
+Check 1 is easy to pass: the company controls both models, so it can adapt them (for example by deploying with more safeguards).
 
-Check 2 is a reality check, and mostly a red teaming exercise.
-The open models are already out there and cannot be changed, so only the new model can be adapted.
+Check 2 is a reality check, and a red teaming exercise.
+The open models are already out there and cannot be changed, so only the new model can be adapted before release.
 
 Check 3 is the hard one.
-It would likely require coordination between the companies, if they are willing to cooperate.
-If they are not, a failed check at least gives regulators sufficient grounds to say: "combining the models of the leading companies can be dangerous, we need more regulation".
+It would likely require coordination between the companies, which is good.
+If the models do not pass this test, then regulators (politicians) have reasons to say: "combining frontier models can be dangerous, we need more regulation".
 
 ## When a check fails: share the risk
 
@@ -91,42 +98,46 @@ Suppose check 3 fails: two models from two companies are dangerous together.
 Which company owns that risk?
 Mathematics has had a tool for this since 1953: the [Shapley value](https://en.wikipedia.org/wiki/Shapley_value).
 
-Take the set $N$ of models considered in the three checks, including the new one, say there are $n = |N|$ of them.
-For every subset $S$ of $N$, let $v(S)$ be the risk when exactly the models in $S$ are available, measured against a world with none of them, so that $v(\emptyset) = 0$.
-You can think of $v(S)$ as the test that frameworks already run, applied to a group of models instead of one.
-The share of a model $m$ is "its average contribution over all the orders in which the models could have arrived":
+This is not an exotic idea.
+Researchers at the Bank for International Settlements proposed the Shapley value to [attribute systemic risk to individual banks](https://www.bis.org/publ/work308.htm), for a similar reason: the risk of a system is not the sum of the risks of its parts.
+Anthropic's policy already speaks of its marginal contribution to the risk of the whole ecosystem.
+The Shapley value is the version of that idea that adds up.
+
+## Shapley value in this context
+
+Let me explain the Shapley value in this context.
+Take the set $N$ of models considered in a check, including the new model, say there are $n = |N|$ of them.
+For every subset $S$ of $N$, denote the risk when exactly the models in $S$ are available by $v(S)$.
+The share of a model $m$ is "its average contribution over all the orders in which the models could have arrived".
+Formally,
 
 $$
 \varphi_m = \sum_{S \subseteq N \setminus \{m\}} \frac{|S|! \, (n - |S| - 1)!}{n!} \left( v(S \cup \{m\}) - v(S) \right) .
 $$
 
-With two models $A$ and $B$, this is
+For example, consider two models ($A$ and $B$).
+Then, the share of model A is:
 
 $$
 \varphi_A = \frac{1}{2} \, v(\{A\}) + \frac{1}{2} \left( v(\{A, B\}) - v(\{B\}) \right) .
 $$
 
 Recall [Jones, Dragan and Steinhardt at ICML 2025](https://proceedings.mlr.press/v267/jones25a.html).
-Consider $v(S)$ a success rate instead of risk.
-Then, according to their experiments, each model alone succeeds at most 3% of the time, so $v(\{A\})$ and $v(\{B\})$ are at most 0.03, and together they reach $v(\{A, B\}) = 0.43$.
-Using the Shapley value, each model gets a share between 0.20 and 0.23!
+Then, according to their experiments, each model has risk 3%, so $v(\{A\})$ and $v(\{B\})$ are 3%, but both models together have risk 43%, so $v(\{A, B\})$ is 43%.
+**Using the Shapley value, each model gets a share of 21.5%!**
 Two models that looked harmless now carry roughly half of the problem each.
 
 Three things make this attractive.
 
-1. The shares add up to the total risk, so no risk is left without an owner.
+1. Total risk is fully distributed among the models.
 2. Models that are interchangeable get equal shares, so a second model that copies the first does not get a free pass.
-3. The order of arrival does not matter, so being the last one to release is not an excuse.
+3. The order of arrival does not matter, so being the first of the last one to release is not an excuse.
 
-This is not an exotic idea.
-Researchers at the Bank for International Settlements proposed the Shapley value to [attribute systemic risk to individual banks](https://www.bis.org/publ/work308.htm), for a similar reason: the risk of a system is not the sum of the risks of its parts.
-Anthropic's policy already speaks of its marginal contribution to the risk of the whole ecosystem.
-The Shapley value is the version of that idea that adds up.
+There are limits of this approach, of course.
 
-There are limits, of course.
-The lists of models behind checks 2 and 3 have to be kept up to date.
-Measuring $v$ on groups of models costs more than measuring it on one, although five models give only 32 groups.
-And a share is not a verdict: we still need to say how much total risk is acceptable.
+- The lists of models behind checks 2 and 3 have to be kept up to date.
+- Measuring $v$ on groups of models costs more than measuring it on one, although five models give only 32 groups.
+- Computing a share is not a verdict: we still need to say how much total risk is acceptable.
 
 ## What I ask
 
