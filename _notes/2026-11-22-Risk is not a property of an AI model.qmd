@@ -14,7 +14,7 @@ testing AI models only one at a time is dangerous, we should test AI models as p
 
 The companies building the most capable AI models publish safety frameworks.
 These documents say when a model is too dangerous to release without extra protection.
-All of them ask the same question: is *this model* dangerous?
+All of them ask the same question: **is this model dangerous?**
 I think this is the wrong question. Here is why and a proposal.
 
 ## Safe alone, unsafe together

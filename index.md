@@ -58,7 +58,7 @@ Before this, I completed my PhD under the supervision of <a href= "https://pub.i
 
 # <a href="{{site.baseurl}}/interests/"> Interests </a>
 
-Game Theory, Complexity Theory, Learning Theory, Algorithmic Game Theory, Stochastic Analysis, Optimal Control, Optimal Stopping, Imprecise Probability Theory
+Game Theory, Complexity Theory, Learning Theory, Algorithmic Game Theory, Online Algorithms, Decision-Making Under Uncertainty, Stochastic Analysis, Optimal Control, Imprecise Probability Theory
 
 <div id="events"></div>
 
