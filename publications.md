@@ -13,6 +13,12 @@ permalink: /publications/
 	- **Slides**: 
 -->
 
+# Monitorability in Multiplayer Partially Observable Stochastic Games
+[K. Chatterjee](http://pub.ist.ac.at/~kchatterjee/), [D. Lurie](https://sites.google.com/view/luriedavid/), R. Saona.
+
+- ArXiv
+	- **Paper**: [https://doi.org/10.48550/arXiv.2612.28241](https://doi.org/10.48550/arXiv.2612.28241) 
+
 # Proper and Optimal Scoring Rules for Risk-Averse Agents
 Y. Liu, R. Saona. 
 

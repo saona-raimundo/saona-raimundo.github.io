@@ -6,6 +6,11 @@ permalink: /more/software/
 
 # <img src="apps.svg" class="galleryItem" width=140p> Apps
 
+## HTML annotator
+
+[html_annotator](https://github.com/saona-raimundo/html_annotator) allows you to annotate (highlight, comment, and reply) directly on HTML files, saves as an HTML, and can export to an LLM-friendly format and import the answers easily.
+
+
 ## Weftd (LLM interface)
 
 [weftd](https://github.com/saona-raimundo/weftd) is a local-first scaffolding runtime for LLMs.
